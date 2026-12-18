@@ -85,6 +85,13 @@ const LANDMARKS: { name: string; ll: LL }[] = [
   { name: 'The Hair Inn Salon', ll: [34.134285, -117.556015] },
 ];
 
+// CARTO made a basemaps key mandatory on 2026-09-29; keyless tiles come back
+// as an "API KEY REQUIRED" watermark. This key is publishable by design — it
+// travels in every tile URL the browser requests — so it lives here rather
+// than in an env var. Free commercial tier: 1M tile requests/month, managed
+// at dashboard.basemaps.carto.com (registered to the engagement owner).
+const CARTO_BASEMAPS_KEY = 'cb1_5s9l_1_2109da7a49ec8f0277fdca6e';
+
 const TEAL = '#346a66';
 const ROUTE = '#d9573f';
 
@@ -168,9 +175,12 @@ export function FindUsMap() {
 
       const map = L.map(el, { scrollWheelZoom: false }).setView(DEST, 17);
       L.tileLayer(
-        'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
+        `https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png?key=${CARTO_BASEMAPS_KEY}`,
         {
           maxZoom: 20,
+          // CARTO returns 403 for raster tiles above z18; Leaflet upscales
+          // z18 tiles for the last two zoom levels instead.
+          maxNativeZoom: 18,
           attribution:
             '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
         },
