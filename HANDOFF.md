@@ -211,10 +211,9 @@ The locked-in P2 scope was "blog only" — Phase 5 extends the admin to cover pa
 2. **Paste the password-reset email template into Supabase Studio** at https://supabase.com/dashboard/project/qxicorwwknphfzvyjngz/auth/templates → "Reset Password". Template source: [docs/supabase-email-templates/password-reset.html](docs/supabase-email-templates/password-reset.html).
 3. **Test the full admin flow on the live URL** before the pitch — sign in as `robneil@gmail.com` (already seeded), invite a teammate, create a test doctor, upload a test PDF, change an inquiry's status. Confirm toasts appear and the public pages reflect the changes within ~10s of save.
 
-**Seeded admin credentials (live in Supabase):**
+**Seeded admin account (live in Supabase):**
 
-- Email: `robneil@gmail.com`
-- Password: `testpass123` (change via `/admin/forgot-password` or `/admin/reset-password` once signed in)
+- Credentials are not stored in this repo. Ask Rob, or reset from `/admin`.
 - Role: `owner`
 
 ---
